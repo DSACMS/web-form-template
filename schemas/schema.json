@@ -89,6 +89,24 @@
                 "type": "string",
                 "format": "uri",
                 "description": "WIP. TODO: Add validation for format:uri"
+            },
+            "Question 11: Multiple Choice with Dropdown Select": {
+                "type": "string",
+                "enum": [
+                        "January",
+                        "February",
+                        "March",
+                        "April",
+                        "May",
+                        "June",
+                        "July",
+                        "August",
+                        "September",
+                        "October",
+                        "November",
+                        "December"
+                ],
+                "description": "type:string with more than 10 enumerated values"
             }
         }
     },
