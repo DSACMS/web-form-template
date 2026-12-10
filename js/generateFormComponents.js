@@ -45,9 +45,13 @@ function determineType(field) {
 		// Free response list
 		return "tags";
 	} else if (field.hasOwnProperty("enum")) {
-		// Single select
-		return "radio";
-	} else if (field.type === "number") {
+		if (field.enum.length > 10) {
+		// Dropdown component is used for enums with more than 10 options
+		return "select";
+		}
+    	// Single select showing each option individually is used for less than 10 options
+    	return "radio";
+  	} else if (field.type === "number") {
 		return "number";
 	}
 	else if (field.type === "integer") {
@@ -142,6 +146,23 @@ function createComponent(fieldName, fieldObject, requiredArray, prefix) {
 				input: true,
 				description: fieldObject["description"],
 				validate
+			};
+		case "select":
+			var options = transformArrayToOptions(fieldObject.enum);
+			console.log("checking options here:", options);
+			return {
+				label: label,
+				widget: "choicesjs",
+				tableView: false,
+				data: {
+				values: options,
+				},
+				validateWhenHidden: false,
+				key: fieldName,
+				type: "select",
+				input: true,
+				description: fieldObject["description"],
+				validate,
 			};
 		case "selectboxes":
 			var options = transformArrayToOptions(fieldObject.items.enum);
