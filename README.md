@@ -8,7 +8,7 @@ https://dsacms.github.io/web-form-template/
 To produce the form, a [JSON schema](./schemas/schema.json) is ingested where it transforms each field to a Form.io component. The form can support the following question/field types:
 
 - Short text answer
-- Multiple-choice question
+- Multiple-choice question (radio buttons for up to 10 options, dropdown for more than 10)
 - Multi-select question
 - Numeric field
 - List of free-text entries
